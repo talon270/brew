@@ -9,3 +9,8 @@
 export function rupees(n: number): string {
   return `₹${n.toLocaleString('en-IN')}`
 }
+
+/** "Verified Aug 2026" from an ISO date, for prices checked against a live listing. */
+export function verifiedMonth(isoDate: string): string {
+  return new Date(isoDate).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })
+}

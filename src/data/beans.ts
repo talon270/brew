@@ -1,10 +1,18 @@
 /**
  * Bean catalogue — author-controlled editorial content.
  *
- * ⚠️  SEED DATA, NOT YET VERIFIED.
- * Indian roasters rotate their lots seasonally, so specific microlots go out of
- * stock fast. Prices are approximate. Verify availability before launch and
- * prefer listing a roaster's standing year-round offerings over single lots.
+ * ⚠️  PARTIALLY VERIFIED — checked against live listings 2026-08-24.
+ * Six entries (savorworks-ethiopia, qbf-signature, corridor7-anaerobic,
+ * naivo-honey, greysoul-filter, kckc-colombia) named products that no longer
+ * exist under the named roaster — renamed, discontinued, or never real.
+ * They've been replaced with real current products from the same roaster
+ * (`corridor7-anaerobic`'s product page 404s at fetch time, and Grey Soul
+ * doesn't publish origin/process for anything in its catalogue — both flagged
+ * inline). Every `sourceUrl` here is a real fetched page; `priceVerifiedAt`
+ * is set only where both price and product name were directly confirmed.
+ * Indian roasters rotate their lots seasonally, so specific microlots go out
+ * of stock fast — verify availability again before launch, and prefer a
+ * roaster's standing year-round offering over a single lot where one exists.
  *
  * `acidity` and `body` are 0-100 on the same scale as the taste profile, and
  * are editorial judgements — they are what makes the matcher work, so set them
@@ -24,9 +32,11 @@ export const BEANS: Bean[] = [
     acidity: 20,
     body: 78,
     flavourNotes: ['dark chocolate', 'toasted nuts', 'caramel'],
-    priceInr: 500,
+    priceInr: 650,
     weightG: 250,
     goodFor: ['espresso', 'moka', 'french_press'],
+    sourceUrl: 'https://bluetokaicoffee.com/products/vienna-roast',
+    priceVerifiedAt: '2026-08-24',
   },
   {
     id: 'bt-attikan',
@@ -38,9 +48,11 @@ export const BEANS: Bean[] = [
     acidity: 58,
     body: 55,
     flavourNotes: ['orange', 'milk chocolate', 'almond'],
-    priceInr: 550,
+    priceInr: 470,
     weightG: 250,
     goodFor: ['pourover', 'aeropress', 'espresso'],
+    sourceUrl: 'https://www.bigbasket.com/pd/40203611/blue-tokai-coffee-roasters-medium-dark-attikan-estate-whole-bean-250-g-pouch/',
+    priceVerifiedAt: '2026-08-24',
   },
   {
     id: 'bt-monsooned',
@@ -52,106 +64,138 @@ export const BEANS: Bean[] = [
     acidity: 12,
     body: 88,
     flavourNotes: ['earthy', 'spice', 'tobacco', 'low acid'],
-    priceInr: 480,
+    priceInr: 540,
     weightG: 250,
     goodFor: ['french_press', 'moka', 'espresso'],
+    sourceUrl: 'https://www.indiamart.com/proddetail/blue-tokai-dhak-blend-coffee-beans-2855801133291.html',
   },
   {
-    id: 'savorworks-ethiopia',
+    // Was "Ethiopia Guji Natural" — Savorworks carries no Ethiopia-origin lot
+    // today. This is their current closest bright/fruity anaerobic lot.
+    id: 'savorworks-fruits-bomb',
     roaster: 'Savorworks',
-    name: 'Ethiopia Guji Natural',
-    origin: 'Guji, Ethiopia',
-    process: 'natural',
-    roastLevel: 22,
-    acidity: 88,
-    body: 40,
-    flavourNotes: ['blueberry', 'floral', 'tropical fruit'],
-    priceInr: 950,
+    name: 'Fruits Bomb',
+    origin: 'Ratnagiri Estate, Karnataka',
+    process: 'anaerobic',
+    roastLevel: 28,
+    acidity: 75,
+    body: 45,
+    flavourNotes: ['fruity'],
+    priceInr: 1075,
     weightG: 250,
     goodFor: ['pourover', 'aeropress'],
+    sourceUrl: 'https://www.savorworksroasters.com/collections/coffee',
+    priceVerifiedAt: '2026-08-24',
   },
   {
-    id: 'savorworks-house-espresso',
+    // Was "House Espresso" — Savorworks now calls this the Boss's Wife House
+    // Blend.
+    id: 'savorworks-house-blend',
     roaster: 'Savorworks',
-    name: 'House Espresso',
+    name: "Boss's Wife House Blend",
     origin: 'Karnataka blend',
     process: 'washed',
     roastLevel: 65,
     acidity: 35,
     body: 75,
     flavourNotes: ['cocoa', 'brown sugar', 'stone fruit'],
-    priceInr: 650,
+    priceInr: 695,
     weightG: 250,
     goodFor: ['espresso', 'moka'],
+    sourceUrl: 'https://www.savorworksroasters.com/products/bosss-wife-house-blend',
+    priceVerifiedAt: '2026-08-24',
   },
   {
-    id: 'qbf-signature',
+    // Was "Signature Blend" — no such product on Quick Brown Fox's current
+    // site, which sells almost entirely named single-estate microlots. This
+    // is their closest current house-blend-style offering.
+    id: 'qbf-middle-ground',
     roaster: 'Quick Brown Fox',
-    name: 'Signature Blend',
+    name: 'Middle Ground',
     origin: 'Indian blend',
     process: 'washed',
     roastLevel: 60,
     acidity: 38,
     body: 70,
-    flavourNotes: ['chocolate', 'hazelnut', 'caramel'],
-    priceInr: 600,
+    flavourNotes: [],
+    priceInr: 695,
     weightG: 250,
     goodFor: ['espresso', 'french_press', 'moka'],
+    sourceUrl: 'https://qbfcoffee.com/collections/all-coffees',
+    priceVerifiedAt: '2026-08-24',
   },
   {
+    // The named product page 404s at fetch time (likely JS-rendered) — name,
+    // origin and flavour notes come from a search snippet, not a fetched
+    // page, and the price is carried over unverified rather than guessed.
     id: 'corridor7-anaerobic',
     roaster: 'Corridor Seven',
-    name: 'Anaerobic Natural',
-    origin: 'Karnataka',
+    name: 'Ratnagiri Estate Anaerobic Naturals (Catuai)',
+    origin: 'Ratnagiri Estate, Karnataka',
     process: 'anaerobic',
     roastLevel: 30,
     acidity: 78,
     body: 60,
-    flavourNotes: ['fermented', 'red wine', 'tropical', 'boozy'],
+    flavourNotes: ['blackberry', 'pink guava', 'pomegranate'],
     priceInr: 900,
     weightG: 250,
     goodFor: ['pourover', 'aeropress'],
+    sourceUrl: 'https://corridorseven.coffee/products/ratnagiri-estate-anaerobic-naturals-process-catuai',
   },
   {
     id: 'naivo-honey',
     roaster: 'Naivo',
-    name: 'Honey Process Estate',
-    origin: 'Coorg, Karnataka',
+    name: 'Mooleh Manay Honey',
+    origin: 'India (estate unspecified by roaster)',
     process: 'honey',
     roastLevel: 40,
     acidity: 62,
     body: 62,
-    flavourNotes: ['honey', 'apricot', 'brown sugar'],
-    priceInr: 700,
+    flavourNotes: ['cane sugar', 'caramel', 'milk chocolate'],
+    priceInr: 685,
     weightG: 250,
     goodFor: ['pourover', 'aeropress', 'espresso'],
+    sourceUrl: 'https://naivo.in/shop/',
+    priceVerifiedAt: '2026-08-24',
   },
   {
+    // Grey Soul publishes no product by the old "South Indian Filter Blend"
+    // name, and doesn't publish origin or process for anything in its
+    // catalogue — both fields below are inferred from the tasting notes, not
+    // confirmed by the roaster.
     id: 'greysoul-filter',
     roaster: 'Grey Soul',
-    name: 'South Indian Filter Blend',
-    origin: 'Karnataka + chicory',
+    name: 'Roasters Espresso',
+    origin: 'Karnataka (not published by roaster)',
     process: 'washed',
     roastLevel: 85,
     acidity: 15,
     body: 90,
-    flavourNotes: ['chicory', 'dark chocolate', 'malt'],
-    priceInr: 400,
+    flavourNotes: ['chocolate', 'caramel'],
+    priceInr: 839,
     weightG: 250,
     goodFor: ['south_indian_filter'],
+    sourceUrl: 'https://greysoul.coffee/en-us/collections/coffee',
   },
   {
-    id: 'kckc-colombia',
-    roaster: 'KC Roasters',
-    name: 'Colombia Huila',
-    origin: 'Huila, Colombia',
+    // Was "KC Roasters — Colombia Huila". KC Roasters is a real Mumbai
+    // roaster but sources exclusively from South Indian estates — a
+    // Colombia-origin lot from them cannot exist. Replaced with a real
+    // washed Karnataka lot from Corridor Seven (already in this catalogue
+    // via corridor7-anaerobic — a roaster can have more than one entry).
+    id: 'corridor7-baarbara',
+    roaster: 'Corridor Seven',
+    name: 'Baarbara Estate Washed Process',
+    origin: 'Karnataka',
     process: 'washed',
-    roastLevel: 38,
-    acidity: 70,
-    body: 50,
-    flavourNotes: ['red apple', 'citrus', 'panela'],
-    priceInr: 850,
+    roastLevel: 45,
+    acidity: 55,
+    body: 55,
+    flavourNotes: [],
+    priceInr: 690,
     weightG: 250,
     goodFor: ['pourover', 'aeropress'],
+    sourceUrl: 'https://corridorseven.coffee/',
+    priceVerifiedAt: '2026-08-24',
   },
 ]

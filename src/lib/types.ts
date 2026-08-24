@@ -76,6 +76,11 @@ export interface Grinder {
   /** Editorial note, author-written. */
   verdict: string
   sourceUrl?: string
+  /**
+   * ISO date the price was last checked against a live listing. Absent means
+   * unverified — show that honestly rather than implying a checked number.
+   */
+  priceVerifiedAt?: string
 }
 
 export type Process = 'washed' | 'natural' | 'honey' | 'anaerobic' | 'monsooned'
@@ -95,6 +100,12 @@ export interface Bean {
   priceInr: number
   weightG: number
   buyUrl?: string
+  sourceUrl?: string
+  /**
+   * ISO date the price was last checked against a live listing. Absent means
+   * unverified — show that honestly rather than implying a checked number.
+   */
+  priceVerifiedAt?: string
   /** Methods this bean is a good match for. Empty means it suits anything. */
   goodFor: BrewMethod[]
 }

@@ -61,7 +61,7 @@ describe('grinder ranking', () => {
     // The premise of the finder: same money, different answer. Plenty of good
     // grinders do both well, so the claim is about the shortlist, not the
     // single winner.
-    const budgetInr = 40000
+    const budgetInr = 55000
     const forEspresso = rankGrinders(profile({ methods: ['espresso'], budgetInr }), GRINDERS)
     const forPourover = rankGrinders(profile({ methods: ['pourover'], budgetInr }), GRINDERS)
 
@@ -112,9 +112,9 @@ describe('bean ranking', () => {
   it('flags a delicate bean as a poor milk choice', () => {
     const p = profile({ milk: 90 })
     const ranked = rankBeans(p, BEANS)
-    const ethiopian = ranked.find((m) => m.item.id === 'savorworks-ethiopia')!
+    const delicate = ranked.find((m) => m.item.id === 'savorworks-fruits-bomb')!
 
-    expect(ethiopian.caveats.join(' ')).toMatch(/milk/i)
+    expect(delicate.caveats.join(' ')).toMatch(/milk/i)
   })
 
   it('keeps funky anaerobics away from someone who wants the classics', () => {

@@ -2,7 +2,7 @@ import type { Match } from '../lib/types'
 import type { GrinderMatch } from '../lib/matching'
 import type { Bean } from '../lib/types'
 import { BREW_METHOD_LABELS } from '../lib/types'
-import { rupees } from '../lib/format'
+import { rupees, verifiedMonth } from '../lib/format'
 
 function Reasons({ reasons, caveats }: { reasons: string[]; caveats: string[] }) {
   if (reasons.length === 0 && caveats.length === 0) return null
@@ -49,13 +49,17 @@ export function GrinderCard({ match }: { match: GrinderMatch }) {
 
       <Reasons reasons={match.reasons} caveats={match.caveats} />
 
-      {g.sourceUrl && (
-        <p className="meta" style={{ marginTop: '0.6rem' }}>
-          <a href={g.sourceUrl} target="_blank" rel="noreferrer noopener">
-            Source
-          </a>
-        </p>
-      )}
+      <p className="meta" style={{ marginTop: '0.6rem', marginBottom: 0 }}>
+        {g.priceVerifiedAt ? `Price verified ${verifiedMonth(g.priceVerifiedAt)}` : 'Price not independently verified'}
+        {g.sourceUrl && (
+          <>
+            {' · '}
+            <a href={g.sourceUrl} target="_blank" rel="noreferrer noopener">
+              Source
+            </a>
+          </>
+        )}
+      </p>
     </article>
   )
 }
@@ -91,6 +95,18 @@ export function BeanCard({ match }: { match: Match<Bean> }) {
           Best brewed as {b.goodFor.map((m) => BREW_METHOD_LABELS[m].toLowerCase()).join(', ')}
         </p>
       )}
+
+      <p className="meta" style={{ marginTop: '0.6rem', marginBottom: 0 }}>
+        {b.priceVerifiedAt ? `Price verified ${verifiedMonth(b.priceVerifiedAt)}` : 'Price not independently verified'}
+        {b.sourceUrl && (
+          <>
+            {' · '}
+            <a href={b.sourceUrl} target="_blank" rel="noreferrer noopener">
+              Source
+            </a>
+          </>
+        )}
+      </p>
     </article>
   )
 }

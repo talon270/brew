@@ -1,14 +1,16 @@
 /**
  * Grinder catalogue — author-controlled editorial content.
  *
- * ⚠️  SEED DATA, NOT YET VERIFIED.
- * Prices are approximate Indian street prices and drift constantly with import
- * duty and availability. Every `priceInr` here must be checked against the
- * source Reddit posts (and current listings) before launch. The specs — burr
- * type, size, espresso capability — are stable and can be trusted.
- *
- * Add `sourceUrl` to each entry once the Reddit posts are imported, so the
- * original threads get credited on the grinder page.
+ * ⚠️  PARTIALLY VERIFIED — checked against live listings 2026-08-24.
+ * Entries with `priceVerifiedAt` were confirmed against a current retailer or
+ * distributor listing (`sourceUrl` names it). The rest — `blade-generic`
+ * (a category, not one SKU), `timemore-c3` (model naming has drifted between
+ * C3/C3S/C3 Pro and the confirmed price didn't clearly match this one),
+ * `timemore-c3-esp`, `1zpresso-q2`, `baratza-encore`, and `eureka-specialita`
+ * (spread ₹34,000–₹60,000 across sellers, no single reliable number) — still
+ * carry their original seed-data estimate. Prices drift constantly with
+ * import duty and availability; the specs — burr type, size, espresso
+ * capability — are independent of price and can be trusted regardless.
  */
 
 import type { Grinder } from '../lib/types'
@@ -30,25 +32,29 @@ export const GRINDERS: Grinder[] = [
     id: 'hario-mini-mill-slim',
     brand: 'Hario',
     model: 'Mini Mill Slim',
-    priceInr: 2800,
+    priceInr: 3580,
     powered: 'manual',
     burrType: 'ceramic_conical',
     bestFor: ['french_press', 'moka', 'south_indian_filter'],
     espressoCapable: false,
     verdict:
       "The cheapest grinder worth owning. Ceramic burrs are genuinely consistent at coarse settings, so French press and filter coffee come out well. The catch is the plastic grind adjustment, which drifts as you grind, and a slow crank. A fine starting point that you will outgrow.",
+    sourceUrl: 'https://toffeecoffeeroasters.com/products/hario-ceramic-mini-mill-plus-pro-grinder',
+    priceVerifiedAt: '2026-08-24',
   },
   {
     id: 'hario-skerton-pro',
     brand: 'Hario',
     model: 'Skerton Pro',
-    priceInr: 4500,
+    priceInr: 5952,
     powered: 'manual',
     burrType: 'ceramic_conical',
     bestFor: ['french_press', 'pourover', 'south_indian_filter'],
     espressoCapable: false,
     verdict:
       'The Skerton Pro fixed the wobbly burr that made the original Skerton frustrating. Stable enough for pourover and very good for coarse grinds. Still ceramic, still slow, still not an espresso grinder — but a real upgrade over anything with a blade.',
+    sourceUrl: 'https://brewinggadgets.in/products/hario-skerton-pro-ceramic-coffee-mill',
+    priceVerifiedAt: '2026-08-24',
   },
   {
     id: 'timemore-c3',
@@ -93,7 +99,7 @@ export const GRINDERS: Grinder[] = [
     id: '1zpresso-jx-pro',
     brand: '1Zpresso',
     model: 'JX-Pro',
-    priceInr: 17000,
+    priceInr: 19999,
     powered: 'manual',
     burrType: 'conical',
     burrSizeMm: 48,
@@ -101,12 +107,14 @@ export const GRINDERS: Grinder[] = [
     espressoCapable: true,
     verdict:
       '48mm burrs make this noticeably faster and more even than any 38mm grinder, and the external numbered adjustment is easy to return to a known setting. Comfortably does both filter and espresso. If you only buy one grinder for the next decade, this is a very defensible choice.',
+    sourceUrl: 'https://somethingsbrewing.in/products/1zpresso-jx-pro-manual-coffee-grinder',
+    priceVerifiedAt: '2026-08-24',
   },
   {
     id: '1zpresso-j-ultra',
     brand: '1Zpresso',
     model: 'J-Ultra',
-    priceInr: 21000,
+    priceInr: 23999,
     powered: 'manual',
     burrType: 'conical',
     burrSizeMm: 48,
@@ -114,6 +122,8 @@ export const GRINDERS: Grinder[] = [
     espressoCapable: true,
     verdict:
       'The JX-Pro refined — a burr geometry that suits filter and espresso equally, finer adjustment steps, and a magnetic catch cup. Close to the ceiling of what a hand grinder can do. Buy it if you switch between espresso and pourover regularly.',
+    sourceUrl: 'https://www.benkibrewingtools.com/products/1zpresso-j-ultra-manual-coffee-grinder',
+    priceVerifiedAt: '2026-08-24',
   },
   {
     id: 'baratza-encore',
@@ -132,7 +142,7 @@ export const GRINDERS: Grinder[] = [
     id: 'baratza-encore-esp',
     brand: 'Baratza',
     model: 'Encore ESP',
-    priceInr: 28000,
+    priceInr: 21788,
     powered: 'electric',
     burrType: 'conical',
     burrSizeMm: 40,
@@ -140,12 +150,14 @@ export const GRINDERS: Grinder[] = [
     espressoCapable: true,
     verdict:
       'An Encore rebuilt around espresso — finer burrs and much tighter adjustment steps at the fine end, while still grinding acceptable filter. The most sensible entry point into electric espresso grinding if you want one machine for both.',
+    sourceUrl: 'https://brewinggadgets.in/products/baratza-encore-esp-black',
+    priceVerifiedAt: '2026-08-24',
   },
   {
     id: 'comandante-c40',
     brand: 'Comandante',
     model: 'C40 MK4',
-    priceInr: 31000,
+    priceInr: 29205,
     powered: 'manual',
     burrType: 'conical',
     burrSizeMm: 39,
@@ -153,12 +165,14 @@ export const GRINDERS: Grinder[] = [
     espressoCapable: false,
     verdict:
       'The reference hand grinder for filter coffee, and a genuinely lovely object. The burr set is optimised for clarity in pourover and it shows. Very expensive for what it does, and the stock burrs are not an espresso proposition — this is a specialist, not an all-rounder.',
+    sourceUrl: 'https://brewinggadgets.in/collections/comandante-c40-mk4',
+    priceVerifiedAt: '2026-08-24',
   },
   {
     id: 'fellow-ode-2',
     brand: 'Fellow',
     model: 'Ode Gen 2',
-    priceInr: 34000,
+    priceInr: 49699,
     powered: 'electric',
     burrType: 'flat',
     burrSizeMm: 64,
@@ -166,12 +180,14 @@ export const GRINDERS: Grinder[] = [
     espressoCapable: false,
     verdict:
       '64mm flat burrs in a small, quiet, single-dose body. Grinds a pourover dose in about fifteen seconds with almost nothing retained in the machine, and the flat burrs give a cleaner, more separated cup than a conical. Explicitly brew-only — it does not go to espresso fineness and Fellow do not pretend otherwise.',
+    sourceUrl: 'https://somethingsbrewing.in/products/fellow-ode-grinder-gen-2',
+    priceVerifiedAt: '2026-08-24',
   },
   {
     id: 'df64',
     brand: 'DF64',
     model: 'DF64 Gen 2',
-    priceInr: 38000,
+    priceInr: 42999,
     powered: 'electric',
     burrType: 'flat',
     burrSizeMm: 64,
@@ -179,6 +195,8 @@ export const GRINDERS: Grinder[] = [
     espressoCapable: true,
     verdict:
       'The enthusiast value pick. Single-dose, stepless, 64mm flats, and a large aftermarket of alternative burr sets if you want to change its character later. Fit and finish are merely fine and it needs a bit of tinkering out of the box — that is the trade for espresso-capable flat burrs at this price.',
+    sourceUrl: 'https://brewinggadgets.in/products/df64-gen2',
+    priceVerifiedAt: '2026-08-24',
   },
   {
     id: 'eureka-specialita',
