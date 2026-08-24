@@ -136,13 +136,13 @@ describe('routes', () => {
 
 describe('saved profile', () => {
   it('round-trips through localStorage', () => {
-    const p = buildProfile({ milk: 0, roast: 2 }, ['pourover'], 12000)
+    const p = buildProfile({ milk: [0], roast: [2] }, ['pourover'], 12000)
     saveProfile(p)
     expect(loadProfile()).toEqual(p)
   })
 
   it('shows recommendations on /you once a profile exists', () => {
-    saveProfile(buildProfile({ milk: 0, roast: 2 }, ['pourover'], 12000))
+    saveProfile(buildProfile({ milk: [0], roast: [2] }, ['pourover'], 12000))
     renderAt('/you')
 
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Your taste')

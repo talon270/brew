@@ -22,12 +22,20 @@ export interface QuizQuestion {
   id: string
   question: string
   choices: QuizChoice[]
+  /**
+   * Whether more than one choice can be picked. Habit questions (how you
+   * usually drink it, whether you take sugar) describe one behaviour, so
+   * they stay single-choice; taste-reaction questions can genuinely have
+   * more than one right answer for the same person.
+   */
+  multiSelect: boolean
 }
 
 export const QUIZ: QuizQuestion[] = [
   {
     id: 'milk',
     question: 'How do you usually drink your coffee?',
+    multiSelect: false,
     choices: [
       { label: 'Black', hint: 'Filter, americano, or just black', sets: { milk: 5 } },
       { label: 'A splash of milk', sets: { milk: 40 } },
@@ -38,6 +46,7 @@ export const QUIZ: QuizQuestion[] = [
   {
     id: 'sweetness',
     question: 'Sugar?',
+    multiSelect: false,
     choices: [
       { label: 'Never', sets: { sweetness: 5 } },
       { label: 'Sometimes', sets: { sweetness: 45 } },
@@ -46,6 +55,7 @@ export const QUIZ: QuizQuestion[] = [
   },
   {
     id: 'roast',
+    multiSelect: true,
     question: 'Which of these sounds most like coffee to you?',
     choices: [
       {
@@ -68,6 +78,7 @@ export const QUIZ: QuizQuestion[] = [
   {
     id: 'acidity',
     question: 'Some coffees taste tangy or sharp, a bit like fruit juice. Your reaction?',
+    multiSelect: true,
     choices: [
       { label: "Love it, that's the good stuff", sets: { acidity: 88 } },
       { label: 'Fine in small doses', sets: { acidity: 50 } },
@@ -77,6 +88,7 @@ export const QUIZ: QuizQuestion[] = [
   {
     id: 'body',
     question: 'Do you want your cup thick or delicate?',
+    multiSelect: true,
     choices: [
       { label: 'Thick and heavy', hint: 'Coats your mouth', sets: { body: 85 } },
       { label: 'Somewhere in between', sets: { body: 50 } },
@@ -86,6 +98,7 @@ export const QUIZ: QuizQuestion[] = [
   {
     id: 'adventurousness',
     question: 'A cafe offers you a coffee that tastes like fermented mango. Do you order it?',
+    multiSelect: true,
     choices: [
       { label: 'Obviously', sets: { adventurousness: 92 } },
       { label: 'Maybe, if someone vouches for it', sets: { adventurousness: 55 } },
@@ -130,20 +143,36 @@ export const DEFAULT_PROFILE: TasteProfile = {
  * Fold quiz answers into a profile. Later questions that touch an axis
  * override earlier ones, so the dedicated acidity and body questions win over
  * the values implied by the flavour question.
+ *
+ * A question can have more than one choice picked — "dark chocolate" and
+ * "caramel" both sound right to plenty of people. Where several selected
+ * choices set the same axis, the axis lands on their average rather than
+ * whichever choice happened to be clicked last.
  */
 export function buildProfile(
-  answers: Record<string, number>,
+  answers: Record<string, number[]>,
   methods: BrewMethod[],
   budgetInr: number,
 ): TasteProfile {
   const profile: TasteProfile = { ...DEFAULT_PROFILE, methods, budgetInr }
 
   for (const q of QUIZ) {
-    const choiceIndex = answers[q.id]
-    if (choiceIndex === undefined) continue
-    const choice = q.choices[choiceIndex]
-    if (!choice) continue
-    Object.assign(profile, choice.sets)
+    const selected = (answers[q.id] ?? [])
+      .map((i) => q.choices[i])
+      .filter((c): c is QuizChoice => c !== undefined)
+    if (selected.length === 0) continue
+
+    const sums: Partial<Record<AxisKey, number>> = {}
+    const counts: Partial<Record<AxisKey, number>> = {}
+    for (const choice of selected) {
+      for (const [axis, value] of Object.entries(choice.sets) as [AxisKey, number][]) {
+        sums[axis] = (sums[axis] ?? 0) + value
+        counts[axis] = (counts[axis] ?? 0) + 1
+      }
+    }
+    for (const axis of Object.keys(sums) as AxisKey[]) {
+      profile[axis] = sums[axis]! / counts[axis]!
+    }
   }
 
   return profile

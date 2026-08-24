@@ -13,7 +13,7 @@ export default function Quiz() {
   const { setProfile } = useProfile()
 
   const [step, setStep] = useState(0)
-  const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [answers, setAnswers] = useState<Record<string, number[]>>({})
   const [methods, setMethods] = useState<BrewMethod[]>([])
   const [budget, setBudget] = useState<number | null>(null)
 
@@ -21,9 +21,17 @@ export default function Quiz() {
   const isMethodStep = step === QUIZ.length
   const isBudgetStep = step === QUIZ.length + 1
 
-  function answerAndAdvance(questionId: string, choiceIndex: number) {
-    setAnswers((prev) => ({ ...prev, [questionId]: choiceIndex }))
-    setStep((s) => s + 1)
+  function toggleChoice(questionId: string, choiceIndex: number, multiSelect: boolean) {
+    setAnswers((prev) => {
+      if (!multiSelect) {
+        return { ...prev, [questionId]: [choiceIndex] }
+      }
+      const current = prev[questionId] ?? []
+      const next = current.includes(choiceIndex)
+        ? current.filter((i) => i !== choiceIndex)
+        : [...current, choiceIndex]
+      return { ...prev, [questionId]: next }
+    })
   }
 
   function toggleMethod(m: BrewMethod) {
@@ -51,17 +59,25 @@ export default function Quiz() {
       {!isMethodStep && !isBudgetStep && (
         <div className="stack">
           <h1>{QUIZ[step].question}</h1>
+          <p className="meta">
+            {QUIZ[step].multiSelect ? "Pick as many as fit — you're not locked to one." : 'Pick one.'}
+          </p>
           <div className="grid">
             {QUIZ[step].choices.map((choice, i) => (
               <button
                 key={choice.label}
-                className={`choice${answers[QUIZ[step].id] === i ? ' selected' : ''}`}
-                onClick={() => answerAndAdvance(QUIZ[step].id, i)}
+                className={`choice${(answers[QUIZ[step].id] ?? []).includes(i) ? ' selected' : ''}`}
+                onClick={() => toggleChoice(QUIZ[step].id, i, QUIZ[step].multiSelect)}
               >
                 {choice.label}
                 {choice.hint && <span className="hint">{choice.hint}</span>}
               </button>
             ))}
+          </div>
+          <div>
+            <button className="btn" onClick={() => setStep((s) => s + 1)}>
+              Continue
+            </button>
           </div>
         </div>
       )}
