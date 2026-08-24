@@ -1347,7 +1347,8 @@ input[type='date'] {
   .nav,
   footer,
   .btn,
-  .chip-row {
+  .chip-row,
+  .no-print {
     display: none !important;
   }
 

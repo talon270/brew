@@ -82,7 +82,10 @@ export default function Brew() {
 
       <div className="card stack">
         <div>
-          <strong>Method</strong>
+          <div className="row-between">
+            <strong>Method</strong>
+            <span className="meta">{BREW_METHOD_LABELS[method]}</span>
+          </div>
           <div className="chip-row" style={{ marginTop: '0.5rem' }}>
             {BREW_METHODS.map((m) => (
               <button
@@ -130,9 +133,14 @@ export default function Brew() {
             Grind: {recipe.grind}
           </p>
         </div>
+        <div>
+          <button className="btn secondary" onClick={() => window.print()}>
+            Print this recipe
+          </button>
+        </div>
       </div>
 
-      <div className="card">
+      <div className="card no-print">
         <div className="row-between">
           <div className="timer-dial" style={{ color: overrun ? 'var(--warn)' : undefined }}>
             {formatClock(elapsed)}
