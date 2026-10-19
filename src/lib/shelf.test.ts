@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { daysSince, readFreshness, suggestMethods, type Bag } from './shelf'
+import { daysSince, localToday, readFreshness, suggestMethods, type Bag } from './shelf'
 
 const NOW = Date.parse('2026-08-15T12:00:00')
 
@@ -8,6 +8,14 @@ function bagRoastedDaysAgo(days: number): Bag {
   const iso = d.toISOString().slice(0, 10)
   return { id: 'x', name: 'Test', roaster: 'Test', roastedOn: iso, roastLevel: 50 }
 }
+
+describe('localToday', () => {
+  it('is the local calendar day, not the UTC one', () => {
+    // 01:00 local on 20 Oct: UTC is still the 19th anywhere east of Greenwich.
+    expect(localToday(new Date(2026, 9, 20, 1, 0))).toBe('2026-10-20')
+    expect(daysSince(localToday(new Date(NOW)), NOW)).toBe(0)
+  })
+})
 
 describe('daysSince', () => {
   it('counts whole days', () => {

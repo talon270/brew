@@ -35,6 +35,16 @@ export interface FreshnessRead {
   detail: string
 }
 
+/**
+ * Today as YYYY-MM-DD in local time, the same calendar daysSince() reads.
+ * toISOString() is UTC, which in India files a bag added before 05:30 under
+ * yesterday.
+ */
+export function localToday(now = new Date()): string {
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`
+}
+
 export function daysSince(iso: string, now = Date.now()): number {
   const then = Date.parse(`${iso}T00:00:00`)
   if (Number.isNaN(then)) return 0

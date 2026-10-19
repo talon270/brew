@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Mascot from '../components/Mascot'
-import { readFreshness, suggestMethods, useShelf } from '../lib/shelf'
+import { localToday, readFreshness, suggestMethods, useShelf } from '../lib/shelf'
 
 /**
  * What is actually on your shelf.
@@ -15,7 +15,7 @@ export default function Shelf() {
   const [open, setOpen] = useState(false)
   const [forEspresso, setForEspresso] = useState(false)
 
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localToday()
   const [form, setForm] = useState({
     name: '',
     roaster: '',
